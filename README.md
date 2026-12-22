@@ -75,6 +75,7 @@ bulk copying or reselling the data needs written permission. The server's code i
 plugin/
 ├── .claude-plugin/plugin.json    # the "weavenly" plugin
 ├── .mcp.json                     # the remote MCP server
+├── README.md                     # the plugin's page in plugin directories
 └── skills/weavenly-*/SKILL.md    # the five skills
 packages/mcp/                     # @weavenly/mcp, the local MCP server (stdio)
 .github/workflows/                # ci.yml (checks), publish-mcp.yml (npm release)
