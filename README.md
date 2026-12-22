@@ -78,7 +78,7 @@ plugin/
 ├── README.md                     # the plugin's page in plugin directories
 └── skills/weavenly-*/SKILL.md    # the five skills
 packages/mcp/                     # @weavenly/mcp, the local MCP server (stdio); server.json is its MCP registry entry
-.github/workflows/                # ci.yml (checks), publish-mcp.yml (npm release)
+.github/workflows/                # ci.yml (checks), publish-mcp.yml (npm release), publish-registry.yml (MCP registry)
 agent.md                          # the one-page workflow; weavenly.app/agent.md serves a copy (frontend public/agent.md)
 ```
 
@@ -99,6 +99,10 @@ builds and publishes with npm provenance, and skips a version npm already has. I
 publishing once the package's settings on npmjs.com name this repo and `publish-mcp.yml`; the first publish, before
 the package exists, uses the repo secret `NPM_TOKEN` (an npm granular access token with read and write on the
 `@weavenly` scope), which can be deleted after.
+
+Once npm has the new version, run "Publish to the MCP registry" from Actions
+(`.github/workflows/publish-registry.yml`). It publishes `packages/mcp/server.json` as `io.github.wkkkis/weavenly`
+and signs in with GitHub OIDC, so it needs no secret.
 
 ## License
 
