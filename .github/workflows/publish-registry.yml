@@ -1,0 +1,38 @@
+# Publish packages/mcp/server.json to the MCP registry (registry.modelcontextprotocol.io): run it from Actions
+# ("Publish to the MCP registry") after npm has the same version of @weavenly/mcp; the registry checks that the npm
+# package's mcpName matches. Signs in with GitHub OIDC, which allows names under io.github.wkkkis/, so no secret.
+name: Publish to the MCP registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # the registry's GitHub OIDC sign-in
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v4
+      - name: server.json and package.json name the same server, package and version
+        run: |
+          node -e "
+            const p = require('./package.json'), s = require('./server.json'), n = s.packages[0]
+            const same = s.name === p.mcpName && n.identifier === p.name && s.version === p.version && n.version === p.version
+            if (!same) { console.error('server.json does not match package.json'); process.exit(1) }
+          "
+      - name: Install mcp-publisher
+        env:
+          VERSION: v1.8.41
+          SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821
+        run: |
+          curl -fsSL -o /tmp/mcp-publisher.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/$VERSION/mcp-publisher_linux_amd64.tar.gz"
+          echo "$SHA256  /tmp/mcp-publisher.tar.gz" | sha256sum -c
+          tar xzf /tmp/mcp-publisher.tar.gz -C /tmp mcp-publisher
+      - run: /tmp/mcp-publisher validate
+      - run: /tmp/mcp-publisher login github-oidc
+      - run: /tmp/mcp-publisher publish
