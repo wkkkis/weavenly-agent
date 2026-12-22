@@ -1,0 +1,12 @@
+{
+  "name": "weavenly",
+  "description": "Weavenly's job-search plugin for Claude Code",
+  "owner": { "name": "Weavenly", "url": "https://weavenly.app" },
+  "plugins": [
+    {
+      "name": "weavenly",
+      "source": "./plugin",
+      "description": "Find jobs in the free Weavenly job index, keep a local job-search profile, tailor résumés and fill applications that you approve before they are sent"
+    }
+  ]
+}

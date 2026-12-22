@@ -1,0 +1,10 @@
+{
+  "name": "weavenly",
+  "version": "0.1.0",
+  "description": "Find jobs in the free Weavenly job index, keep a local job-search profile, tailor résumés and fill applications that you approve before they are sent",
+  "author": { "name": "Weavenly", "url": "https://weavenly.app" },
+  "homepage": "https://github.com/wkkkis/weavenly-agent",
+  "repository": "https://github.com/wkkkis/weavenly-agent",
+  "license": "MIT",
+  "keywords": ["jobs", "job-search", "resume", "h1b", "mcp"]
+}

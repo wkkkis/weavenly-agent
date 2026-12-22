@@ -1,0 +1,38 @@
+# CI: the local MCP package (types, tests over stdio, build) and the plugin's JSON files.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON files parse and the skills have names and descriptions
+        run: |
+          for f in .claude-plugin/marketplace.json plugin/.claude-plugin/plugin.json plugin/.mcp.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "bad JSON: $f"; exit 1; }
+          done
+          for s in plugin/skills/*/SKILL.md; do
+            dir=$(basename "$(dirname "$s")")
+            grep -q "^name: $dir$" "$s" || { echo "$s: name must be $dir"; exit 1; }
+            grep -q "^description: ." "$s" || { echo "$s: no description"; exit 1; }
+          done

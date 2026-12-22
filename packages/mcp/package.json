@@ -1,0 +1,29 @@
+{
+  "name": "@weavenly/mcp",
+  "version": "0.1.0",
+  "description": "A local MCP server over the free Weavenly job index: search open jobs, companies and H-1B sponsors from your AI agent",
+  "keywords": ["mcp", "jobs", "job-search", "h1b", "ai-agent", "weavenly"],
+  "homepage": "https://github.com/wkkkis/weavenly-agent/tree/main/packages/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/wkkkis/weavenly-agent.git", "directory": "packages/mcp" },
+  "license": "MIT",
+  "type": "module",
+  "bin": { "weavenly-mcp": "dist/index.js" },
+  "main": "dist/server.js",
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0"
+  }
+}
