@@ -1,6 +1,8 @@
 # Publish @weavenly/mcp to npm: run it from Actions ("Publish @weavenly/mcp"), or push a tag mcp-v<version>.
 # It publishes the version in packages/mcp/package.json, and does nothing if npm already has that version.
-# Needs the secret NPM_TOKEN: an npm granular access token with read and write on the @weavenly scope.
+# How it signs in to npm: npm trusted publishing (OIDC) once the package's npm settings name this repo and this
+# workflow file; until then (the first publish) the secret NPM_TOKEN, an npm granular access token with read and
+# write on the @weavenly scope. npm stops tokens that bypass 2FA from publishing directly in January 2027.
 name: Publish @weavenly/mcp
 
 on:
@@ -24,6 +26,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest # trusted publishing needs npm 11.5.1 or later
       - run: npm ci
       - run: npm run check
       - run: npm test

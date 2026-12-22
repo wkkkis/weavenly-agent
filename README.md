@@ -92,8 +92,10 @@ WEAVENLY_API_URL=http://localhost:8787/v1 node dist/index.js   # against a local
 
 To release the package, bump `version` in `packages/mcp/package.json`, merge, then run "Publish @weavenly/mcp"
 from Actions or push the tag `mcp-v<version>`. The workflow (`.github/workflows/publish-mcp.yml`) checks, tests,
-builds and publishes with npm provenance, using the repo secret `NPM_TOKEN` (an npm granular access token with
-read and write on the `@weavenly` scope). It skips a version npm already has.
+builds and publishes with npm provenance, and skips a version npm already has. It signs in with npm trusted
+publishing once the package's settings on npmjs.com name this repo and `publish-mcp.yml`; the first publish, before
+the package exists, uses the repo secret `NPM_TOKEN` (an npm granular access token with read and write on the
+`@weavenly` scope), which can be deleted after.
 
 ## License
 
