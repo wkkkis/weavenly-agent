@@ -4,7 +4,7 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 export const DEFAULT_API = 'https://api.weavenly.app/v1';
 
 // As the API takes them (api/src/query.ts in wkkkis/weavenly-backend).
@@ -37,9 +37,20 @@ const NameSearch = z.object({
   cursor: z.string().max(100).optional(),
 });
 
+export const HiringSearch = z.object({
+  days: z.number().int().min(1).max(30).optional().describe('Count jobs the index first saw in the last N days (default 7, at most 30).'),
+  family: JobSearch.shape.family,
+  country: JobSearch.shape.country,
+  state: JobSearch.shape.state,
+  work_mode: JobSearch.shape.work_mode,
+  h1b: JobSearch.shape.h1b,
+  limit: z.number().int().min(1).max(50).optional().describe('How many companies, at most 50 (default 20).'),
+});
+
 export const INSTRUCTIONS = `Weavenly's free job index: open jobs read from employers' own applicant tracking systems (Greenhouse, Lever, Ashby, Workday and more), refreshed every few hours, plus US H-1B and green card filings by employer.
 Use it to find jobs for the person you help: learn what they want first (role, level, places or remote, pay, visa needs), search with filters, then judge relevance yourself from each job's title, company and details, and open the job's url to read the full posting before recommending or applying.
-Results come newest first, ${PAGE} a page, at most 200 per search: narrow the search instead of paging far. Never present a job as verified beyond what the posting says, and send people to the employer's url to apply.`;
+Results come newest first, ${PAGE} a page, at most 200 per search: narrow the search instead of paging far. Never present a job as verified beyond what the posting says, and send people to the employer's url to apply.
+For the market: hiring_now ranks companies by jobs first seen in the last days (filter by family, place, remote, H-1B), get_company shows what one company hires for most (titles, places, new jobs in 7 and 30 days, H-1B filings), and hiring_report gives the weekly report's numbers. These count postings the index reads; they say nothing of interviews, offers or headcount, so say so instead of guessing.`;
 
 type Fetch = typeof fetch;
 
@@ -128,11 +139,31 @@ export function createServer(opts: Options = {}): McpServer {
     'get_company',
     {
       title: 'Get a company',
-      description: 'A company: its open jobs by family, where it hires, its job boards, its H-1B filings and its newest jobs.',
+      description: 'A company: its open jobs by family, its most common job titles, places and work modes, how many jobs are new in the last 7 and 30 days, its job boards, its H-1B filings and its newest jobs. Use it to see which roles a company hires for most and to prepare for applying there.',
       inputSchema: z.object({ id: z.string().max(200).describe('A company id from search_companies.') }),
       annotations: readOnly,
     },
     async (a) => answer(`/companies/${id(a.id)}`),
+  );
+  server.registerTool(
+    'hiring_now',
+    {
+      title: 'Who is hiring now',
+      description: 'Companies ranked by how many jobs the index first saw in the last N days (default 7), optionally only jobs in a family, country, US state or work mode, or at H-1B sponsors. Each with its open jobs and H-1B filings.',
+      inputSchema: HiringSearch,
+      annotations: readOnly,
+    },
+    async (args) => answer('/hiring', args),
+  );
+  server.registerTool(
+    'hiring_report',
+    {
+      title: 'Weekly hiring report',
+      description: 'The weekly hiring report: new jobs in a week on the boards the index already read, the change against the week before, by family and US state, the top companies, remote share, pay shown and the share at H-1B employers. Without week: the newest, with the headline numbers of the weeks before.',
+      inputSchema: z.object({ week: z.string().max(10).optional().describe('An ISO week, e.g. "2026-W51". Default: the newest.') }),
+      annotations: readOnly,
+    },
+    async ({ week }) => answer(week ? `/report/${id(week)}` : '/report'),
   );
   server.registerTool(
     'h1b_sponsor',

@@ -11,6 +11,7 @@ description: Find open jobs that fit the person in the free Weavenly job index (
   ask for roles, places, work mode, visa needs and pay floor.
 - **The index**, by whichever of these you have:
   - MCP tools `search_jobs`, `get_job`, `search_companies`, `get_company`, `h1b_sponsor`, `index_info`
+    (and `hiring_now`, `hiring_report` for market questions: see `weavenly-market`)
     (remote server `https://api.weavenly.app/mcp`, or the local `npx -y @weavenly/mcp`);
   - plain HTTP: `GET https://api.weavenly.app/v1/jobs?…` with the same filters (see the
     [API reference](https://api.weavenly.app/)).
@@ -32,7 +33,9 @@ Run several narrow searches rather than one broad one:
 - `salary_min` (yearly, `currency` default USD) only when they insist on posted pay: most jobs don't state pay,
   and this filter drops them all;
 - `posted_within_days=14` (or 3 for a daily check) to see what's new;
-- `company` with an id from `search_companies` for one employer.
+- `company` with an id from `search_companies` for one employer;
+- to find employers first: `hiring_now` with the person's `family`, place and `h1b` gives the companies posting
+  the most new jobs; then search their jobs with `company`.
 
 Merge results by `id` and drop jobs already in the tracker.
 

@@ -12,7 +12,7 @@ key and no account. Source: https://github.com/wkkkis/weavenly-agent
 Use the first of these you can:
 
 1. **MCP, remote**: `https://api.weavenly.app/mcp` (Streamable HTTP). Tools: `search_jobs`, `get_job`,
-   `search_companies`, `get_company`, `h1b_sponsor`, `index_info`.
+   `search_companies`, `get_company`, `h1b_sponsor`, `index_info`, `hiring_now`, `hiring_report`.
 2. **MCP, local** (stdio, for desktop and coding agents): `npx -y @weavenly/mcp`.
 3. **HTTP**: `GET https://api.weavenly.app/v1/jobs?q=backend%20engineer&country=US&work_mode=remote`. The list of
    endpoints and filters is at `https://api.weavenly.app/`.
@@ -47,6 +47,22 @@ Show a short ranked list with why each fits and what doesn't, and the links. Kee
 so you don't show the same jobs twice.
 
 Full instructions: https://github.com/wkkkis/weavenly-agent/blob/main/plugin/skills/weavenly-find-jobs/SKILL.md
+
+## Questions about the market and companies
+
+The person may ask who is hiring, what a company hires for, or how to prepare for one. `hiring_now`
+(`GET /v1/hiring`) ranks companies by jobs first seen in the last days (default 7, up to 30), filtered by family,
+country, US state, work mode and `h1b`. `get_company` (`GET /v1/companies/{id}`) shows a company's most common
+titles, places and work modes, its new jobs in 7 and 30 days, its H-1B filings and newest jobs; `h1b_sponsor`
+breaks the filings down by occupation and state. `hiring_report` (`GET /v1/report`) gives the weekly report:
+new jobs, the change on the week, by family and state, top companies, remote share, the H-1B share.
+
+These count postings, not interviews, offers or headcount: say so rather than guess. To help someone prepare
+for a company, read its postings closest to their role, compare them with the profile, and give a plan (roles to
+aim for, résumé points, topics and practice questions, stories to prepare). Only describe an interview process
+the company publishes.
+
+Full instructions: https://github.com/wkkkis/weavenly-agent/blob/main/plugin/skills/weavenly-market/SKILL.md
 
 ## Step 3: résumé (when needed)
 

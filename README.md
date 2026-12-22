@@ -9,7 +9,7 @@ This repo has three ways in:
 | | For | What it is |
 |---|---|---|
 | [`agent.md`](agent.md) | any agent that can read a link (cloud agents, chat assistants with browsing) | the whole workflow on one page |
-| [`plugin/`](plugin) | Claude Code, and any agent that reads `SKILL.md` skills | four skills and the remote MCP server |
+| [`plugin/`](plugin) | Claude Code, and any agent that reads `SKILL.md` skills | five skills and the remote MCP server |
 | [`packages/mcp`](packages/mcp) | MCP clients that run local servers (Claude Desktop, Cursor, VS Code, …) | `npx -y @weavenly/mcp` |
 
 Your profile and résumé stay with you and your agent: the index only ever receives search filters such as
@@ -53,6 +53,7 @@ Local, in your client's config:
 |---|---|
 | [`weavenly-profile`](plugin/skills/weavenly-profile/SKILL.md) | interviews you and keeps `weavenly-profile.md`: roles, level, places, visa, pay, application answers |
 | [`weavenly-find-jobs`](plugin/skills/weavenly-find-jobs/SKILL.md) | turns the profile into searches, judges relevance, reads the best postings, keeps a shortlist in `weavenly-jobs.md` |
+| [`weavenly-market`](plugin/skills/weavenly-market/SKILL.md) | who is hiring now, what a company hires for most and where, its H-1B filings, the weekly hiring report, and a plan to prepare for a company from its real postings |
 | [`weavenly-resume`](plugin/skills/weavenly-resume/SKILL.md) | writes or tailors an ATS-friendly PDF résumé from true facts only |
 | [`weavenly-apply`](plugin/skills/weavenly-apply/SKILL.md) | fills an application on the employer's site and stops before Submit until you say yes |
 
@@ -74,7 +75,7 @@ bulk copying or reselling the data needs written permission. The server's code i
 plugin/
 ├── .claude-plugin/plugin.json    # the "weavenly" plugin
 ├── .mcp.json                     # the remote MCP server
-└── skills/weavenly-*/SKILL.md    # the four skills
+└── skills/weavenly-*/SKILL.md    # the five skills
 packages/mcp/                     # @weavenly/mcp, the local MCP server (stdio)
 .github/workflows/                # ci.yml (checks), publish-mcp.yml (npm release)
 agent.md                          # the one-page workflow; weavenly.app/agent.md serves a copy (frontend public/agent.md)
