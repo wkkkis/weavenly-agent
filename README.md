@@ -77,7 +77,7 @@ plugin/
 └── skills/weavenly-*/SKILL.md    # the four skills
 packages/mcp/                     # @weavenly/mcp, the local MCP server (stdio)
 .github/workflows/                # ci.yml (checks), publish-mcp.yml (npm release)
-agent.md                          # the one-page workflow, served at weavenly.app/agent.md
+agent.md                          # the one-page workflow; weavenly.app/agent.md serves a copy (frontend public/agent.md)
 ```
 
 ## Develop
