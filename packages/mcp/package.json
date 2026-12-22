@@ -1,6 +1,7 @@
 {
   "name": "@weavenly/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "mcpName": "io.github.wkkkis/weavenly",
   "description": "A local MCP server over the free Weavenly job index: search open jobs, companies and H-1B sponsors from your AI agent",
   "keywords": ["mcp", "jobs", "job-search", "h1b", "ai-agent", "weavenly"],
   "homepage": "https://github.com/wkkkis/weavenly-agent/tree/main/packages/mcp",
