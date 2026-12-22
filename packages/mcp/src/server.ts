@@ -4,7 +4,7 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.2.1';
 export const DEFAULT_API = 'https://api.weavenly.app/v1';
 
 // As the API takes them (api/src/query.ts in wkkkis/weavenly-backend).
