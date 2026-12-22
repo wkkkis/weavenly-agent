@@ -14,6 +14,8 @@ const api = http.createServer((req, res) => {
   res.setHeader('content-type', 'application/json');
   if (url.pathname === '/v1/jobs') return res.end(JSON.stringify({ results: [{ id: 'greenhouse:acme:1', title: 'Backend Engineer' }], next_cursor: null }));
   if (url.pathname === '/v1/jobs/greenhouse%3Aacme%3A1' || url.pathname === '/v1/jobs/greenhouse:acme:1') return res.end(JSON.stringify({ id: 'greenhouse:acme:1' }));
+  if (url.pathname === '/v1/hiring') return res.end(JSON.stringify({ days: Number(url.searchParams.get('days') ?? 7), companies: [{ id: 'acme', new_jobs: 3 }] }));
+  if (url.pathname === '/v1/report/2026-W51') return res.end(JSON.stringify({ week: '2026-W51', newJobs: 10 }));
   if (url.pathname === '/v1/meta') {
     res.statusCode = 429;
     res.setHeader('retry-after', '42');
@@ -65,13 +67,18 @@ test('tools over stdio: list, a search with filters, a rate limit, a missing job
       child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
 
       const list = await call('tools/list');
-      assert.deepEqual(list.result.tools.map((t: { name: string }) => t.name).sort(), ['get_company', 'get_job', 'h1b_sponsor', 'index_info', 'search_companies', 'search_jobs']);
+      assert.deepEqual(list.result.tools.map((t: { name: string }) => t.name).sort(), ['get_company', 'get_job', 'h1b_sponsor', 'hiring_now', 'hiring_report', 'index_info', 'search_companies', 'search_jobs']);
 
       const found = await call('tools/call', { name: 'search_jobs', arguments: { q: 'backend', country: 'US', h1b: true, limit: 5 } });
       assert.equal(found.result.isError, undefined);
       assert.equal(JSON.parse(found.result.content[0].text).results[0].title, 'Backend Engineer');
       assert.ok(seen.some((u) => u === '/v1/jobs?q=backend&country=US&h1b=true&limit=5'), seen.join(' '));
 
+      const hiring = await call('tools/call', { name: 'hiring_now', arguments: { days: 30, family: 'engineering', h1b: true } });
+      assert.equal(JSON.parse(hiring.result.content[0].text).companies[0].id, 'acme');
+      assert.ok(seen.some((u) => u.startsWith('/v1/hiring?') && u.includes('days=30') && u.includes('h1b=true')));
+      const report = await call('tools/call', { name: 'hiring_report', arguments: { week: '2026-W51' } });
+      assert.equal(JSON.parse(report.result.content[0].text).newJobs, 10);
       const limited = await call('tools/call', { name: 'index_info', arguments: {} });
       assert.equal(limited.result.isError, true);
       assert.match(limited.result.content[0].text, /429.*Retry in 42 s/);
