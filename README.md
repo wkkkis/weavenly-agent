@@ -76,6 +76,7 @@ plugin/
 ├── .mcp.json                     # the remote MCP server
 └── skills/weavenly-*/SKILL.md    # the four skills
 packages/mcp/                     # @weavenly/mcp, the local MCP server (stdio)
+.github/workflows/                # ci.yml (checks), publish-mcp.yml (npm release)
 agent.md                          # the one-page workflow, served at weavenly.app/agent.md
 ```
 
@@ -88,6 +89,11 @@ npm run check && npm test     # types, and the server over stdio against a stand
 npm run build                 # dist/
 WEAVENLY_API_URL=http://localhost:8787/v1 node dist/index.js   # against a local API (wrangler dev)
 ```
+
+To release the package, bump `version` in `packages/mcp/package.json`, merge, then run "Publish @weavenly/mcp"
+from Actions or push the tag `mcp-v<version>`. The workflow (`.github/workflows/publish-mcp.yml`) checks, tests,
+builds and publishes with npm provenance, using the repo secret `NPM_TOKEN` (an npm granular access token with
+read and write on the `@weavenly` scope). It skips a version npm already has.
 
 ## License
 
