@@ -8,8 +8,8 @@ tools, commands, env vars or install steps updates the docs that describe it **i
 ### Living docs in this repo
 
 - `README.md` — the ways in, install commands, the skills, the API summary, layout, development
-- `agent.md` — the one-page workflow for any agent (served at weavenly.app/agent.md); keep it in step with the
-  skills
+- `agent.md` — the one-page workflow for any agent; keep it in step with the skills. weavenly.app serves a copy
+  (`public/agent.md` in wkkkis/weavenly-frontend): a change here goes there too
 - `packages/mcp/README.md` — the package's config, tools and env vars
 
 The MCP tools mirror the API server's (`api/src/mcp.ts` and `api/src/query.ts` in wkkkis/weavenly-backend): a

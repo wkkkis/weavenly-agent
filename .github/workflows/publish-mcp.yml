@@ -1,0 +1,48 @@
+# Publish @weavenly/mcp to npm: run it from Actions ("Publish @weavenly/mcp"), or push a tag mcp-v<version>.
+# It publishes the version in packages/mcp/package.json, and does nothing if npm already has that version.
+# How it signs in to npm: npm trusted publishing (OIDC) once the package's npm settings name this repo and this
+# workflow file; until then (the first publish) the secret NPM_TOKEN, an npm granular access token with read and
+# write on the @weavenly scope. npm stops tokens that bypass 2FA from publishing directly in January 2027.
+name: Publish @weavenly/mcp
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['mcp-v*']
+
+permissions:
+  contents: read
+  id-token: write # npm provenance: the package page links to this repo and run
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest # trusted publishing needs npm 11.5.1 or later
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: A tag must match the package's version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "${GITHUB_REF_NAME}" = "mcp-v$v" ] || { echo "tag ${GITHUB_REF_NAME} but package.json says $v"; exit 1; }
+      - name: Publish unless npm already has this version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "@weavenly/mcp@$v" version >/dev/null 2>&1; then
+            echo "@weavenly/mcp@$v is already on npm"
+            exit 0
+          fi
+          npm run build
+          npm publish --access public --provenance
