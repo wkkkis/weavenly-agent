@@ -9,14 +9,14 @@
     "source": "github",
     "subfolder": "packages/mcp"
   },
-  "version": "0.2.1",
+  "version": "0.3.0",
   "icons": [{ "src": "https://weavenly.app/icon.png", "mimeType": "image/png", "sizes": ["512x512"] }],
   "remotes": [{ "type": "streamable-http", "url": "https://api.weavenly.app/mcp" }],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@weavenly/mcp",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "transport": { "type": "stdio" }
     }
   ]

@@ -22,8 +22,9 @@ Clients that take a remote server can skip the install: `https://api.weavenly.ap
 
 | Tool | Does |
 |---|---|
-| `search_jobs` | jobs by words in the title or company (`q`) and filters: `family`, `country`, `state`, `work_mode`, `ats`, `company`, `h1b`, `salary_min` + `currency`, `posted_within_days`, `limit` (≤ 20), `cursor` |
+| `search_jobs` | jobs by words in the title or company (`q`) and filters: `family`, `country`, `state`, `work_mode`, `level` (`internship`, `entry`), `ats`, `company`, `h1b`, `salary_min` + `currency`, `posted_within_days`, `limit` (≤ 20), `cursor` |
 | `get_job` | one job by id |
+| `job_description` | one job's full description, read from the employer's board now, and the pay it states |
 | `search_companies` | companies by the start of their name, or the most open jobs first |
 | `get_company` | a company's open jobs by family, its most common titles, places and work modes, new jobs in the last 7 and 30 days, its H-1B filings, its newest jobs |
 | `hiring_now` | who is hiring now: companies by jobs first seen in the last `days` (1 to 30), filtered by `family`, `country`, `state`, `work_mode`, `h1b`; `limit` (≤ 50) |

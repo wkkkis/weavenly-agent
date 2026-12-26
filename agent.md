@@ -12,7 +12,7 @@ key and no account. Source: https://github.com/wkkkis/weavenly-agent
 Use the first of these you can:
 
 1. **MCP, remote**: `https://api.weavenly.app/mcp` (Streamable HTTP). Tools: `search_jobs`, `get_job`,
-   `search_companies`, `get_company`, `h1b_sponsor`, `index_info`, `hiring_now`, `hiring_report`.
+   `job_description`, `search_companies`, `get_company`, `h1b_sponsor`, `index_info`, `hiring_now`, `hiring_report`.
 2. **MCP, local** (stdio, for desktop and coding agents): `npx -y @weavenly/mcp`.
 3. **HTTP**: `GET https://api.weavenly.app/v1/jobs?q=backend%20engineer&country=US&work_mode=remote`. The list of
    endpoints and filters is at `https://api.weavenly.app/`.
@@ -36,12 +36,13 @@ Full instructions: https://github.com/wkkkis/weavenly-agent/blob/main/plugin/ski
 ## Step 2: find jobs
 
 Turn the profile into several narrow searches: one `q` per target title (all words must match the title or
-company), plus `country`, `state`, `work_mode`, `family`, `h1b=true` if they need US sponsorship,
-`posted_within_days=14` for what's new. Merge by `id`.
+company), plus `country`, `state`, `work_mode`, `family`, `level=internship` or `entry` for students and new grads,
+`h1b=true` if they need US sponsorship, `posted_within_days=14` for what's new. Merge by `id`.
 
-The index has no descriptions, so judge relevance yourself: score each job against the profile from its title,
-company, place, mode, posted pay and the employer's H-1B record; then open the best few `url`s and read the
-postings before you recommend them. A posting that says it can't sponsor overrides old filings.
+Search results carry no descriptions, so judge relevance yourself: score each job against the profile from its title,
+company, place, mode, posted pay and the employer's H-1B record; then read the best few
+postings before you recommend them: `job_description` (`GET /v1/jobs/{id}/description`), or the job's `url` when it
+answers `unavailable`. A posting that says it can't sponsor overrides old filings.
 
 Show a short ranked list with why each fits and what doesn't, and the links. Keep a tracker (`weavenly-jobs.md`)
 so you don't show the same jobs twice.
